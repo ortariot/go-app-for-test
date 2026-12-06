@@ -1,0 +1,41 @@
+# Бинарники и артефакты сборки
+/bin/
+hw1
+refactoring
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Тесты и покрытие кода
+*.test
+*.out
+coverage.*
+*.coverprofile
+
+# Артефакты времени выполнения (генерируются при запуске)
+*.db
+*.sqlite
+*.sqlite3
+
+# Каталог зависимостей (модули берутся из кэша и go.sum)
+/vendor/
+
+# Go workspace
+go.work
+go.work.sum
+
+# Переменные окружения
+.env
+.env.*
+
+# IDE и редакторы
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ОС
+.DS_Store
+Thumbs.db
