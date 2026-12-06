@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -266,6 +267,10 @@ func (errWriter) Write([]byte) (int, error) {
 func (errWriter) WriteHeader(status int) {}
 
 func TestWriteJSON_WriteError(t *testing.T) {
+	orig := log.Writer()
+	log.SetOutput(io.Discard)
+	defer log.SetOutput(orig)
+
 	writeJSON(errWriter{}, http.StatusOK, shortenResponse{
 		ShortURL:    "abcdef",
 		OriginalURL: "https://example.com",
